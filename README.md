@@ -1,227 +1,214 @@
-# VSCode Dev Container: Python Development with uv and Ruff
+# FastAPI Sample with uv and Ruff
 
 <div align="center">
 
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-[![Versions](https://img.shields.io/badge/python-3.9%20|%203.10%20|%203.11%20|%203.12%20|%203.13%20-green.svg)](https://github.com/a5chin/python-uv)
-![code coverage](https://raw.githubusercontent.com/a5chin/python-uv/coverage-badge/coverage.svg?raw=true)
-
-[![Docker](https://github.com/a5chin/python-uv/actions/workflows/docker.yml/badge.svg)](https://github.com/a5chin/python-uv/actions/workflows/docker.yml)
-[![Pyright](https://github.com/a5chin/python-uv/actions/workflows/pyright.yml/badge.svg)](https://github.com/a5chin/python-uv/actions/workflows/pyright.yml)
-[![Ruff](https://github.com/a5chin/python-uv/actions/workflows/ruff.yml/badge.svg)](https://github.com/a5chin/python-uv/actions/workflows/ruff.yml)
-[![Test](https://github.com/a5chin/python-uv/actions/workflows/test.yml/badge.svg)](https://github.com/a5chin/python-uv/actions/workflows/test.yml)
+[![Python](https://img.shields.io/badge/python-3.9%20|%203.10%20|%203.11%20|%203.12%20|%203.13%20-green.svg)](https://github.com/a5chin/python-uv)
 
 </div>
 
-## Overview
-This repository contains configurations to set up a Python development environment using VSCode's Dev Container feature.
-The environment includes uv, and Ruff.
+## 概要
 
-![demo](docs/img/ruff.gif)
+このリポジトリは、FastAPIを使用したRESTful APIのサンプルプロジェクトです。uvによる高速なパッケージ管理とRuffによるコード品質管理を含む、モダンなPython開発環境を提供しています。
 
-If the Ruff format does not work, try reloading the VS Code window.
-Specifically, you can solve this problem by following the steps below.
+## 特徴
 
-1. Type `⌘+⇧+P` to open the command palette
-2. Type `Developer: Reload Window` in the command palette to reload the window
+- 🚀 **FastAPI**: 高性能で使いやすいWeb APIフレームワーク
+- ⚡ **uv**: 高速なPythonパッケージマネージャー
+- 🧹 **Ruff**: 高速なリンター・フォーマッター
+- 🧪 **pytest**: テストフレームワーク
+- 🔧 **VSCode Dev Container**: 開発環境の統一
+- 📝 **Pydantic**: データバリデーションとシリアライゼーション
+- 🏗️ **レイヤードアーキテクチャ**: ルーター、サービス、モデル層の分離
 
-### Contents
-- [VSCode Dev Container: Python Development with uv and Ruff](#vscode-dev-container-python-development-with-uv-and-ruff)
-  - [Overview](#overview)
-    - [Contents](#contents)
-  - [Branches](#branches)
-  - [Settings](#settings)
-  - [Dev Container](#dev-container)
-  - [GitHub Actions](#github-actions)
-  - [Ruff](#ruff)
-  - [pre-commit](#pre-commit)
-  - [pytest](#pytest)
-  - [cookiecutter](#cookiecutter)
-  - [Appendix](#appendix)
-    - [Install libraries](#install-libraries)
-    - [The structure of this repository](#the-structure-of-this-repository)
+## アーキテクチャ
 
-## Branches
-- [main](https://github.com/a5chin/python-uv/tree/main)
-- [jupyter](https://github.com/a5chin/python-uv/tree/jupyter)
-- [rye](https://github.com/a5chin/python-uv/tree/rye)（Archived）
+このプロジェクトは以下のレイヤードアーキテクチャを採用しています：
 
-## Settings
-- files.insertFinalNewline
-- files.trimTrailingWhitespace
-- editor.formatOnSave
-  - dockercompose
-  - dockerfile
-  - github-actions-workflow
-  - json, jsonc
-  - python
-  - toml
-  - yaml
+- **Router層** (`app/routers/`): HTTPリクエストの処理とレスポンスの生成
+- **Service層** (`app/services/`): ビジネスロジックの実装
+- **Model層** (`app/models/`): データの構造定義とバリデーション
 
-## Dev Container
-- `devcontainer.json`
-  - features
-    - hadolint
-  - extentions
-    - [charliermarsh.ruff](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff)
-    - [codezombiech.gitignore](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore)
-    - [eamodio.gitlens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-    - [kevinrose.vsc-python-indent](https://marketplace.visualstudio.com/items?itemName=kevinrose.vsc-python-indent)
-    - [mosapride.zenkaku](https://marketplace.visualstudio.com/items?itemName=mosapride.zenkaku)
-    - [ms-azuretools.vscode-docker](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
-    - [ms-python.python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
-    - [njpwerner.autodocstring](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
-    - [oderwat.indent-rainbow](https://marketplace.visualstudio.com/items?itemName=oderwat.indent-rainbow)
-    - [pkief.material-icon-theme](https://marketplace.visualstudio.com/items?itemName=pkief.material-icon-theme)
-    - [redhat.vscode-yaml](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)
-    - [shardulm94.trailing-spaces](https://marketplace.visualstudio.com/items?itemName=shardulm94.trailing-spaces)
-    - [tamasfe.even-better-toml](https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml)
-    - [usernamehw.errorlens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens)
-    - [yzhang.markdown-all-in-one](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)
-- `Dockerfile`
-  - Only Dev dependencies
-    - `pre-commit`
-    - `pyright`
-    - `pytest`
-    - `ruff`
-- `buildWithRust.Dockerfile`
-  - Use the Rust compiler when you need it!
-  - Fix dockerfile in `.devcontainer/devcontainer.json`
+この構造により、各層の責務が明確に分離され、テストしやすく保守性の高いコードベースを実現しています。
 
-## GitHub Actions
-- `docker.yml`
-  - Workflow to check if you can build with Docker
-- `pyright.yml`
-  - Workflow to check type
-- `test.yml`
-  - Workflow to check if all the described tests can be passed with pytest
-- `ruff.yml`
-  - Workflow to check if you can go through Formatter and Linter with Ruff
+## クイックスタート
 
-## Ruff
-Ruff can be used to replace Flake8, Black, isort, pydocstyle, pyupgrade, autoflake, etc., and yet run tens to hundreds of times faster than the individual tools.
+### 1. 依存関係のインストール
 
-To change the configuration, it is necessary to rewrite ruff.toml, and [it is recommended](https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules) to set it to ignore conflicts such as the following:
-```toml
-ignore = [
-    "COM812", "COM819",
-    "D100", "D203", "D213", "D300",
-    "E111", "E114", "E117",
-    "ISC001", "ISC002",
-    "Q000", "Q001", "Q002", "Q003",
-    "W191",
-]
-```
-
-## pre-commit
-The `.pre-commit-config.yaml` file can contain scripts to be executed before commit.
-
-```sh
-# Python Formatter
-uv run ruff format .
-
-# Python Linter
-uv run ruff check . --fix
-
-# Docker Linter
-hodolint Dockerfile
-```
-
-## pytest
-To run the test, use the following command:
-```sh
-uv run pytest
-```
-
-## cookiecutter
-To use cookiecutter for template, use the following command:
-```sh
-uv run cookiecutter {url}
-```
-- Data Science
-  - https://github.com/drivendataorg/cookiecutter-data-science
-- Django
-  - https://github.com/cookiecutter/cookiecutter-django
-  - https://github.com/agconti/cookiecutter-django-rest
-  - https://github.com/vchaptsev/cookiecutter-django-vue
-  - https://github.com/chrisdev/wagtail-cookiecutter-foundation
-  - https://github.com/wemake-services/wemake-django-template
-- FastAPI
-  - https://github.com/fastapi/full-stack-fastapi-template
-- Flask
-  - https://github.com/cookiecutter-flask/cookiecutter-flask
-  - https://github.com/karec/cookiecutter-flask-restful
-  - https://github.com/italomaia/flask-empty
-
-## Appendix
-
-### Install libraries
-```sh
-# Install also include develop dependencies
+```bash
+# 本番・開発依存関係を全てインストール
 uv sync
 
-# If you do not want dev dependencies to be installed
+# 本番依存関係のみインストール
 uv sync --no-dev
-
-# Use the add command to add dependencies to your project
-uv add {libraries}
 ```
 
-### The structure of this repository
+### 2. アプリケーションの起動
+
+```bash
+# 開発サーバーを起動（リロード機能付き）
+uv run uvicorn main:app --reload
+
+# または
+uv run python main.py
+```
+
+アプリケーションは `http://localhost:8000` で起動します。
+
+### 3. APIドキュメントの確認
+
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+
+## API エンドポイント
+
+### 基本エンドポイント
+
+- `GET /` - ルートエンドポイント
+- `GET /health` - ヘルスチェック
+
+### ユーザー管理 (`/api/v1/users`)
+
+- `POST /api/v1/users/` - ユーザー作成
+- `GET /api/v1/users/` - ユーザー一覧取得
+- `GET /api/v1/users/{user_id}` - 特定ユーザー取得
+- `DELETE /api/v1/users/{user_id}` - ユーザー削除
+
+### アイテム管理 (`/api/v1/items`)
+
+- `POST /api/v1/items/` - アイテム作成
+- `GET /api/v1/items/` - アイテム一覧取得
+- `GET /api/v1/items/{item_id}` - 特定アイテム取得
+- `PUT /api/v1/items/{item_id}` - アイテム更新
+- `DELETE /api/v1/items/{item_id}` - アイテム削除
+
+## API使用例
+
+### ユーザー作成
+
+```bash
+curl -X POST "http://localhost:8000/api/v1/users/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "testpassword"
+  }'
+```
+
+### アイテム作成
+
+```bash
+curl -X POST "http://localhost:8000/api/v1/items/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "サンプルアイテム",
+    "description": "これはサンプルアイテムです"
+  }'
+```
+
+## 開発
+
+### テストの実行
+
+```bash
+# 全テスト実行
+uv run pytest
+
+# カバレッジ付きテスト実行
+uv run pytest --cov=app
+
+# 特定のテストファイル実行
+uv run pytest tests/test_users.py
+```
+
+### コード品質チェック
+
+```bash
+# Ruffによるコードフォーマット
+uv run ruff format .
+
+# Ruffによるリンティング
+uv run ruff check .
+
+# Ruffによるリンティング（自動修正付き）
+uv run ruff check . --fix
+
+# Pyrightによる型チェック
+uv run pyright
+```
+
+### pre-commitによる自動チェック
+
+```bash
+# pre-commitフックをインストール
+uv run pre-commit install
+
+# 全ファイルに対してpre-commitを実行
+uv run pre-commit run --all-files
+```
+
+## プロジェクト構造
+
 ```
 .
-├── .devcontainer/
-│   ├── devcontainer.json
-│   └── Dockerfile
-├── .github/
-│   ├── actions/
-│   │   ├── setup-git-config
-│   │   │   └── action.yml
-│   │   └── setup-python-with-uv
-│   │       └── action.yml
-│   ├── workflows/
-│   │   ├── docker.yml
-│   │   ├── pyright.yml
-│   │   ├── ruff.yml
-│   │   └── test.yml
-│   └── dependabot.yml
-├── .vscode
-│   ├── extensions.json
-│   └── settings.json
-├── tests/
-│   └── tools/
-│        ├── test__config.py
-│        ├── test__logger.py
-│        └── test__tracer.py
-├── tools/
-│   ├── config/
-│   │    ├── __init__.py
-│   │    ├── fastapi.py
-│   │    └── settings.py
-│   ├── logger/
-│   │    ├── __init__.py
-│   │    ├── color.py
-│   │    ├── googlecloud.py
-│   │    ├── local.py
-│   │    ├── logger.py
-│   │    ├── style.py
-│   │    └── type.py
-│   ├── tracer/
-│   │    ├── __init__.py
-│   │    └── timer.py
-│   └── __init__.py
-├── .dockerignore
-├── .env.local
-├── .gitignore
-├── .pre-commit-config.yaml
-├── .python-version
-├── Dockerfile
-├── pyproject.toml
-├── pyrightconfig.json
-├── pytest.ini
-├── README.md
-├── ruff.toml
-└── uv.lock
+├── app/                    # FastAPIアプリケーション
+│   ├── __init__.py        # メインアプリケーション
+│   ├── models/            # Pydanticモデル
+│   │   └── __init__.py
+│   ├── routers/           # APIルーター
+│   │   ├── __init__.py
+│   │   ├── items.py       # アイテム関連エンドポイント
+│   │   └── users.py       # ユーザー関連エンドポイント
+│   └── services/          # ビジネスロジック層
+│       ├── __init__.py
+│       ├── item_service.py    # アイテム関連ビジネスロジック
+│       └── user_service.py    # ユーザー関連ビジネスロジック
+├── tests/                 # テストファイル
+│   ├── conftest.py       # pytest設定
+│   ├── test_main.py      # メインアプリのテスト
+│   ├── test_users.py     # ユーザーAPIテスト
+│   ├── test_items.py     # アイテムAPIテスト
+│   ├── test_user_service.py  # ユーザーサービステスト
+│   └── test_item_service.py  # アイテムサービステスト
+├── main.py               # アプリケーションエントリーポイント
+├── pyproject.toml        # プロジェクト設定とライブラリ依存関係
+├── pytest.ini           # pytest設定
+├── ruff.toml            # Ruff設定
+└── uv.lock              # 依存関係ロックファイル
 ```
+
+## 依存関係の追加
+
+```bash
+# 本番依存関係の追加
+uv add fastapi
+
+# 開発依存関係の追加
+uv add --dev pytest
+
+# 特定バージョンの指定
+uv add fastapi@0.100.0
+```
+
+## VSCode開発環境
+
+このプロジェクトは`.devcontainer`を使用してVSCode Dev Container環境をサポートしています。
+
+### 推奨拡張機能
+
+- [ms-python.python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) - Python支援
+- [charliermarsh.ruff](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff) - Ruffサポート
+- [ms-python.vscode-pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) - Python言語サーバー
+
+### Ruffフォーマットが動作しない場合
+
+1. `⌘+⇧+P` でコマンドパレットを開く
+2. `Developer: Reload Window` と入力してウィンドウをリロード
+
+## ライセンス
+
+このプロジェクトはMITライセンスの下で公開されています。詳細は[LICENSE](LICENSE)ファイルをご覧ください。

@@ -1,9 +1,10 @@
+"""Test configuration."""
 import pytest
-
-from tools.config import Settings
+from fastapi.testclient import TestClient
+from app import app
 
 
 @pytest.fixture
-def settings() -> Settings:
-    """Fixture for settings."""
-    return Settings()
+def client():
+    """Test client fixture."""
+    return TestClient(app)
